@@ -1,6 +1,6 @@
 **Languages:** [English](README.md) | [Português](README.pt-BR.md) | [Español](README.es.md)
 
-# SetuEscrow
+# BuddhaEscrow
 
 **An Open Rail escrow for cross-border settlement between Pix and UPI — a
 neutral condition for coordinating the data that releases the payment, with the
