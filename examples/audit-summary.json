@@ -1,0 +1,30 @@
+{
+  "network": "testnet",
+  "contract_id": "CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH",
+  "run_id": "1797224795603",
+  "runs": [
+    {
+      "scenario": "soy",
+      "escrow_id": "6cb813328afd48cf0af03f7ca573e7f959943dc9d0b2e734760d98e3e469274e",
+      "tx_ref": "SOY-BR-IN-2026-001",
+      "released": true,
+      "hash_matches": true,
+      "register_destination_tx": "2b0d3b6f1e63759d963dd5d2c91947ed21b3ed2996942ab2facb9d4d38a437e5",
+      "created_tx": "34575de3a800f5142f0b8789cba56f6ee19edee9a0f6dde18f26fae152629975",
+      "attest_origin_tx": "6ecd63addcfda590edab1a2e2d0f2bb5aad75de82f77c8ccd8157b4e17cba6e8",
+      "attest_destination_tx": "2149a8790677ec09bd8fc3f56c9dac6acc1025ddcefce4c2657effee1bce1b4a"
+    },
+    {
+      "scenario": "meds",
+      "escrow_id": "4aa7da6a2ae4e82110f0a4ef1c14515b17016a9a486d32edec57f9e05e98ec9a",
+      "tx_ref": "MED-IN-BR-2026-001",
+      "released": true,
+      "hash_matches": true,
+      "register_destination_tx": "679d4f73dd4734b759a7eb2110da836cda67b518aad3d8f8307f1793ad14feac",
+      "created_tx": "534ec759bf61729a41a6acc2d79a99407441aee0538765ca0b71d6555f8c309b",
+      "attest_origin_tx": "ff2053e60c7782a44a497f1430212c3dd9feff5c175510d4b63071d7b0d3fad5",
+      "attest_destination_tx": "7f2f0a52010a1b56ee7c37c62d495428589f89867bbc663db3ac413a346eab7d"
+    }
+  ],
+  "generated_at": "2026-12-14T05:07:37.737Z"
+}
