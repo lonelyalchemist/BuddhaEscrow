@@ -1,0 +1,14 @@
+[package]
+name = "pix-brcode"
+version = "0.0.2"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+pix-core = { path = "../pix-core" }
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+proptest = "1"
