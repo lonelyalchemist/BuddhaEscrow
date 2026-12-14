@@ -1,0 +1,6 @@
+target/
+node_modules/
+demo/.tmp-sign*.json
+bank-api/data/audit.log
+examples/*.local.json
+.~lock.*#
