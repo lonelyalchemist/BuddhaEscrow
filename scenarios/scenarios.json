@@ -1,0 +1,20 @@
+[
+  {
+    "name": "soy",
+    "title": "Soy settlement — UPI origin (RBI) to Pix destination (BCB)",
+    "tx_ref": "SOY-BR-IN-2026-001",
+    "origin": { "bank": "RBI", "rail": "upi", "stellarIdentity": "rbi" },
+    "destination": { "bank": "BCB", "rail": "pix", "stellarIdentity": "bcb" },
+    "amounts": { "INR": "36960000.00", "BRL": "2268000.00" },
+    "organs": { "origin": "DGFT", "destination": "SECEX" }
+  },
+  {
+    "name": "meds",
+    "title": "Medicines settlement — Pix origin (BCB) to UPI destination (RBI)",
+    "tx_ref": "MED-IN-BR-2026-001",
+    "origin": { "bank": "BCB", "rail": "pix", "stellarIdentity": "bcb" },
+    "destination": { "bank": "RBI", "rail": "upi", "stellarIdentity": "rbi" },
+    "amounts": { "INR": "22000000.00", "BRL": "1350000.00" },
+    "organs": { "origin": "SECEX", "destination": "DGFT" }
+  }
+]

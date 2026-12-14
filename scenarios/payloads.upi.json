@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "soy",
+    "rail": "upi",
+    "tx_ref": "SOY-BR-IN-2026-001",
+    "merchant": "DGFT",
+    "payload": "upi://pay?pa=dgft@sbi&pn=DGFT&am=36960000.00&cu=INR&tn=IMPORT%20SETTLEMENT%20SOY&tr=SOY-BR-IN-2026-001",
+    "sha256": "6998a3768bac32622bad36642b804181c0686d17fb0f4850e0909f99063957d0"
+  },
+  {
+    "scenario": "meds",
+    "rail": "upi",
+    "tx_ref": "MED-IN-BR-2026-001",
+    "merchant": "DGFT",
+    "payload": "upi://pay?pa=dgft@sbi&pn=DGFT&am=22000000.00&cu=INR&tn=IMPORT%20SETTLEMENT%20MEDS&tr=MED-IN-BR-2026-001",
+    "sha256": "7a0e516246395a369fc4e180fa2f686e39538db563d23f64423ae0dc20ce7bb8"
+  }
+]
