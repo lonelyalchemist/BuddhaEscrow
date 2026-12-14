@@ -14,11 +14,10 @@ testnet, mock RBI/BCB bank APIs, fictional data with real institutional names.
 - Architecture: [`docs/architecture.md`](docs/architecture.md)
 - Audit guide: [`docs/audit.md`](docs/audit.md)
 
-**Start here:** [What Open Rail is](#what-open-rail-is) → [Why escrow the data](#why-escrow-the-data-not-the-money) → [How Setuescrow works](#how-setuescrow-works) → [Repository map](#repository-map). The English version is the primary one; Portuguese and Spanish follow.
+**Start here:** [What Open Rail is](#what-open-rail-is) → [Why escrow the data](#why-escrow-the-data-not-the-money) → [How Setuescrow works](#how-setuescrow-works) → [Repository map](#repository-map). 
 
 ---
 
-## English
 
 ### What Open Rail is
 
@@ -183,10 +182,9 @@ are mocks (`X-Mock: true`). Identifiers are fictitious.
 - Explicit settlement finality and reconciliation with the destination rail.
 - Payload custody/retention policy for production.
 
-### Non-goals and open questions
+### Open questions
 
-ISO 20022 / SWIFT messaging is out of scope: depending on SWIFT would contradict
-the Open Rail premise. Payload custody in production (sovereign origin vs.
+Payload custody in production (sovereign origin vs.
 neutral custodian), bank authentication (mTLS + OAuth2/OIDC), binding the
 destination's Stellar address to the legal bank, HSM-backed key management, and
 settlement finality are recorded as open questions.
