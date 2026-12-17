@@ -8,6 +8,13 @@ Roda na testnet Stellar: contrato on-chain, APIs mock dos bancos RBI/BCB e dados
 
 Protótipo desenvolvido para submissão ao LIFT Lab 2027.
 
+- Contrato (testnet): [`CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH`](https://stellar.expert/explorer/testnet/contract/CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH)
+- Exemplo de auditoria: [`examples/audit-soy.json`](examples/audit-soy.json)
+- Arquitetura: [`docs/architecture.md`](docs/architecture.md)
+- Guia de auditoría: [`docs/audit.md`](docs/audit.md)
+
+***Comece aqui:*** [O que é Open Rail](#O-que-é-Open-Rail) → [Por que o escrow do dado](#Por-que-o-escrow-do-dado) → [Cómo funciona BuddhaEscrow](#Como-o-BuddhaEscrow-funciona) → [Cenários](#Cenários) → [Mapa do repositório](#Mapa-do-repositório) → [Como rodar](#Como-rodar) → [Verificação e limites](#Verificação-e-limites) → [Caminho para produção](#Caminho-para-produção). 
+
 ### O que é Open Rail
 
 Open Rail é a **gestão da interoperabilidade de dados entre diferentes trilhos
@@ -130,7 +137,7 @@ as duas transações de ateste, o grant e os bytes puxados. Veja
 [`docs/audit.md`](docs/audit.md).
 Tudo é **testnet**: sem chaves reais, sem dinheiro real. As chaves de
 `scenarios/keys/` são determinísticas e descartáveis — nunca use em produção. As
-APIs dos bancos são mocks (`X-Mock: true`). ISO 20022/SWIFT está fora de escopo.
+APIs dos bancos são mocks (`X-Mock: true`). 
 
 ### Caminho para produção
 
