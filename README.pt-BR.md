@@ -6,7 +6,7 @@
 
 Roda na testnet Stellar: contrato on-chain, APIs mock dos bancos RBI/BCB e dados fictícios com nomes institucionais reais.
 
-Protótipo preparado para submissão ao LIFT Lab 2027 (FENASBAC/BCB).
+Protótipo desenvolvido para submissão ao LIFT Lab 2027 (FENASBAC/BCB).
 
 ### O que é Open Rail
 
