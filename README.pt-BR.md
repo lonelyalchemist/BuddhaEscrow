@@ -28,11 +28,11 @@ Trata-se de uma adaptação do conceito de Open Finance. O Open Finance comparti
 
 ### Por que o escrow do dado
 
-O ponto não é trancar dinheiro, mas sim manter na origem a **condição de liberação** do dado, para que a
+No contexto de Open rail, o escrow não tem como finalidade trancar dinheiro, mas sim ser o mecanismo que mantém na origem a **condição de liberação** do dado, para que a
 transação se prove sem que nenhuma instituição abra mão da custódia dos próprios
 dados. Esse é o equilíbrio que o BuddhaEscrow busca: **soberania** (o payload
 nunca sai do banco de origem), **privacidade** (só o hash, a condição e o grant
-vão on-chain; o dado em si fica off-chain) e **auditabilidade** (a condição, os
+vão on-chain; o dado em si fica off-chain e é liberado por tempo limitado para o outro trilho) e **auditabilidade** (a condição, os
 dois atestes e o grant são públicos e verificáveis). A origem se compromete com o hash do seu
 payload, as duas partes atestam, e o destino recebe um grant com prazo para puxar
 uma cópia da origem. O dinheiro continua no Pix/UPI; o payload original permanece
