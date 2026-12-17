@@ -9,7 +9,7 @@ payload kept sovereign at the origin central bank.**
 Runs on Stellar testnet: on-chain contract, mock RBI/BCB bank APIs, and
 fictional data with real institutional names.
 
-Prototype prepared for submission to LIFT Lab 2027 (FENASBAC/BCB).
+Prototype developed for submission to LIFT Lab 2027 (FENASBAC/BCB).
 
 - Contract (testnet): [`CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH`](https://stellar.expert/explorer/testnet/contract/CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH)
 - Audit example: [`examples/audit-soy.json`](examples/audit-soy.json)
