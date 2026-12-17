@@ -13,7 +13,7 @@ Protótipo desenvolvido para submissão ao LIFT Lab 2027.
 - Arquitetura: [`docs/architecture.md`](docs/architecture.md)
 - Guia de auditoría: [`docs/audit.md`](docs/audit.md)
 
-***Comece aqui:*** [O que é Open Rail](#O-que-é-Open-Rail) → [Por que o escrow do dado](#Por-que-o-escrow-do-dado) → [Cómo funciona BuddhaEscrow](#Como-o-BuddhaEscrow-funciona) → [Cenários](#Cenários) → [Mapa do repositório](#Mapa-do-repositório) → [Como rodar](#Como-rodar) → [Verificação e limites](#Verificação-e-limites) → [Caminho para produção](#Caminho-para-produção). 
+***Comece aqui:*** [O que é Open Rail](#O-que-é-Open-Rail) → [Por que o escrow do dado](#Por-que-o-escrow-do-dado) → [Como funciona BuddhaEscrow](#Como-o-BuddhaEscrow-funciona) → [Cenários](#Cenários) → [Mapa do repositório](#Mapa-do-repositório) → [Como rodar](#Como-rodar) → [Verificação e limites](#Verificação-e-limites) → [Caminho para produção](#Caminho-para-produção). 
 
 ### O que é Open Rail
 
