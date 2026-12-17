@@ -6,15 +6,17 @@
 neutral condition for coordinating the data that releases the payment, with the
 payload kept sovereign at the origin central bank.**
 
-Prototype for the *Build Your Bridge* hackathon. On-chain contract on Stellar
-testnet, mock RBI/BCB bank APIs, fictional data with real institutional names.
+Runs on Stellar testnet: on-chain contract, mock RBI/BCB bank APIs, and
+fictional data with real institutional names.
+
+Prototype prepared for submission to LIFT Lab 2027 (FENASBAC/BCB).
 
 - Contract (testnet): [`CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH`](https://stellar.expert/explorer/testnet/contract/CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH)
 - Audit example: [`examples/audit-soy.json`](examples/audit-soy.json)
 - Architecture: [`docs/architecture.md`](docs/architecture.md)
 - Audit guide: [`docs/audit.md`](docs/audit.md)
 
-**Start here:** [What Open Rail is](#what-open-rail-is) → [Why escrow the data](#why-escrow-the-data-not-the-money) → [How Setuescrow works](#how-setuescrow-works) → [Repository map](#repository-map). 
+**Start here:** [What Open Rail is](#what-open-rail-is) → [Why escrow the data](#why-escrow-the-data) → [How BuddhaEscrow works](#how-buddhaescrow-works) → [Repository map](#repository-map). 
 
 ---
 
@@ -40,20 +42,40 @@ coordinating the data that proves the counterpart side and authorizes its
 release. Cross-border is the typical ground; the principle applies to any two
 rails that need to interoperate.
 
-### Why escrow the data, not the money
+### Why escrow the data
 
-Two central banks do not share a trusted ledger, and neither should hand its
-payload to a neutral custodian just to coordinate a release. Setuescrow does not
-escrow money; it escrows the **release condition of the data**. The origin
-commits to the hash of its payload, both parties attest, and the destination
-receives a time-boxed grant to pull the payload from the origin. The money
-continues on Pix/UPI; the original payload stays at the origin bank and the
-destination pulls a copy. Stellar stores the hash, the 2-of-2 condition and the
-grant. This is **Model 1: origin-only**.
+The point is not to lock money or to hand a copy of the payload to a neutral
+custodian. It is to hold the **release condition** of data at the origin, so the
+settlement can prove itself without any institution surrendering custody of its
+own records. That is the balance BuddhaEscrow is after: **sovereignty** (the
+payload never leaves the origin bank), **privacy** (only the hash, the condition
+and the grant go on-chain; the data itself stays off-chain) and **auditability**
+(the condition, both attestations and the grant are public and verifiable). Two
+central banks do not share a trusted ledger, so the neutral piece they share is
+the condition — not a payload vault. The origin commits to the hash of its
+payload, both parties attest, and the destination receives a time-boxed grant to
+pull a copy from the origin. The money continues on Pix/UPI; the original payload
+stays at the origin bank and the destination pulls a copy. Stellar stores the
+hash, the 2-of-2 condition and the grant. This is **Model 1: origin-only**; in
+this prototype Stellar is the neutral custodian of the condition, and in
+production there is no neutral custodian: the condition runs directly on the
+BRICS Pay DCMS blockchain.
 
-### How Setuescrow works
+The alternatives fail on at least one of those three axes. With **asymmetric
+cryptography (PKE/KEM)**, the receiver becomes the custodian of the origin's
+data even when the payload is encrypted; an HSM reduces the risk of key
+compromise, but it does not change custody or remove residual risk. **Linguistic
+steganography** adds auditability through the language of the rail, but it
+inherits the receiver's custody and secret risk and adds overhead for cover
+text, embedding and error-correcting codes, which makes high-volume storage
+impractical. **Zero-knowledge proofs** give too much privacy and not enough
+auditability for KYC: a compliance officer has to be able to verify the
+settlement, not just its proof. BuddhaEscrow keeps the data at the origin and
+exposes only what is needed to prove and release it.
 
-Setuescrow is a prototype of an **Open Rail escrow** for cross-border settlement
+### How BuddhaEscrow works
+
+BuddhaEscrow is a prototype of an **Open Rail escrow** for cross-border settlement
 between Pix and UPI. It does not move money or store the payload: it gives the
 two central banks a **shared neutral condition** on Stellar.
 
@@ -69,7 +91,8 @@ two central banks a **shared neutral condition** on Stellar.
    the origin bank, and checks `sha256(payload) == on-chain hash`.
 
 The pull delivers a copy; retention after delivery belongs to the requesting
-bank. Stellar is never the payload custodian.
+bank. Stellar is the neutral condition custodian in this prototype, never the
+payload custodian.
 
 ```
  origin bank (RBI/BCB)          Stellar testnet             destination bank (BCB/RBI)
@@ -131,7 +154,8 @@ STELLAR_BIN=/path/to/stellar node demo/run.mjs
 STELLAR_BIN="$HOME/.local/bin/stellar.exe" node demo/run.mjs
 ```
 
-The runner creates and funds the `rbi` and `bcb` demo identities if they are
+Before running the scenarios, the runner regenerates any missing payload
+fixture. It creates and funds the `rbi` and `bcb` demo identities if they are
 missing, has the destination register its keys, opens fresh escrows, signs both
 attestations, reads the grant, pulls the payload from the origin bank, verifies
 the hash, and writes new bundles to `examples/`. Each run uses a new `escrow_id`
@@ -170,28 +194,65 @@ are mocks (`X-Mock: true`). Identifiers are fictitious.
 
 ### Path to production
 
+- **Neutral custodian**: production runs the condition directly on the BRICS Pay
+  DCMS blockchain; the Stellar layer is prototype-only and no neutral custodian
+  remains.
 - **Escrow id nonce**: the demo derives `escrow_id` from a timestamp; production
   must use a high-entropy nonce (CSPRNG, 32 bytes) generated by the origin and
   shared with the destination over an authenticated channel. The id is the
   escrow's primary key and the ML-DSA domain separator; never reuse it.
-- Permissioned destination-address registry (bind the Stellar address to the
-  legal bank).
-- mTLS + OAuth2/OIDC for bank API authentication; the grant is a bearer
-  capability.
-- HSM-backed key management for the condition keys and Stellar signers.
+- Permissioned destination-address registry (bind the destination account to
+  the legal bank).
+- **Real bank APIs**: replace the mock RBI/BCB APIs with production bank APIs;
+  mTLS + OAuth2/OIDC for authentication; the grant remains a bearer capability.
+- HSM-backed key management for the condition keys and chain signers.
 - Explicit settlement finality and reconciliation with the destination rail.
-- Payload custody/retention policy for production.
+- Payload custody/retention policy for production (sovereign origin; no neutral
+  payload custodian).
+- **Mahayuga Audit System**: a shared auditable index inspired by Hindu
+  cosmology, so both banks can locate and reconcile transactions. The system
+  starts at the current Kali Yuga of Mahayuga 0; the next Mahayuga opens at
+  Satya Yuga, and the Mahayuga only advances after the sum of all cycles. The
+  Yuga limits are defined in divine years in the traditional 4:3:2:1 ratio.
+  A transaction reference looks like `Transaction 1 — Kali Yuga: 1, Mahayuga: 0`.
+- **Crypto-agility — classical + linguistic signatures**: each rail has a
+  signature language — `anuṣṭubh` for UPI, medieval Galician-Portuguese for
+  Pix. Post-quantum signatures are heavy; linguistic signatures add cultural
+  beauty and resilience if the classical one falls. The auditing rail emits the
+  condition in the language of the rail it audits — UPI auditing Pix uses
+  medieval Galician-Portuguese; Pix auditing UPI uses `anuṣṭubh` — with a
+  **new, non-shared key per auditor rail** that moves the mapping offset. The
+  condition is the transaction reference, the classical signature, the
+  linguistic signature and the key commitment; the linguistic signature is a
+  linguistic mapping plus a tamper-evident marker verified against the on-chain
+  commitment `H(L || context)`, with the offset key kept private. Verification
+  happens on-chain before the data is served (`get_grant`/`get_escrow` in the
+  `bank-api`), not locally; adding ML-DSA later is just another signature
+  field/algorithm in the same envelope.
+
+  ```text
+  Transaction 1 — Kali Yuga: 1, Mahayuga: 0
+  classical signature: <classical signature>
+  linguistic signature (anuṣṭubh): <linguistic mapping in anuṣṭubh>
+  key commitment: <H(offset key || context)>
+  ```
 
 ### Open questions
 
-Payload custody in production (sovereign origin vs.
-neutral custodian), bank authentication (mTLS + OAuth2/OIDC), binding the
-destination's Stellar address to the legal bank, HSM-backed key management, and
-settlement finality are recorded as open questions.
+Payload custody/retention in production (sovereign origin; the condition runs
+directly on the BRICS Pay DCMS blockchain, with no neutral custodian), binding the
+destination account to the legal bank, HSM-backed key management, and settlement
+finality are recorded as open questions.
 
 ---
 
 ## Português
+
+**Um escrow Open Rail para liquidação transfronteiriça entre Pix e UPI — uma condição neutra para coordenar o dado que libera o pagamento, com o payload mantido soberano no banco central de origem.**
+
+Roda na testnet Stellar: contrato on-chain, APIs mock dos bancos RBI/BCB e dados fictícios com nomes institucionais reais.
+
+Protótipo preparado para submissão ao LIFT Lab 2027 (FENASBAC/BCB).
 
 ### O que é Open Rail
 
@@ -214,20 +275,39 @@ coordenar o dado que prova a ponta da contraparte e autoriza a sua liberação.
 Cross-border é o terreno típico; o princípio vale para quaisquer dois trilhos que
 precisem interoperar.
 
-### Por que fazer escrow do dado, não do dinheiro
+### Por que o escrow do dado
 
-Dois bancos centrais não compartilham um ledger confiável, e nenhum deve entregar
-o payload a um custodiante neutro só para coordenar uma liberação. O Setuescrow
-não faz escrow de dinheiro; faz escrow da **condição de liberação do dado**. A
-origem se compromete com o hash do seu payload, as duas partes atestam, e o
-destino recebe um grant com prazo para puxar o payload da origem. O dinheiro
-continua no Pix/UPI; o payload original permanece no banco de origem e o destino
-puxa uma cópia. A Stellar guarda o hash, a condição 2-de-2 e o grant. É o
-**Modelo 1: origem-only**.
+O ponto não é trancar dinheiro nem entregar uma cópia do payload a um custodiante
+neutro. É manter na origem a **condição de liberação** do dado, para que a
+liquidação se prove sem que nenhuma instituição abra mão da custódia dos próprios
+registros. Esse é o equilíbrio que o BuddhaEscrow busca: **soberania** (o payload
+nunca sai do banco de origem), **privacidade** (só o hash, a condição e o grant
+vão on-chain; o dado em si fica off-chain) e **auditabilidade** (a condição, os
+dois atestes e o grant são públicos e verificáveis). Dois bancos centrais não
+compartilham um ledger confiável, então a peça neutra que compartilham é a
+condição — não um cofre de payload. A origem se compromete com o hash do seu
+payload, as duas partes atestam, e o destino recebe um grant com prazo para puxar
+uma cópia da origem. O dinheiro continua no Pix/UPI; o payload original permanece
+no banco de origem e o destino puxa uma cópia. A Stellar guarda o hash, a
+condição 2-de-2 e o grant. É o **Modelo 1: origem-only**; neste protótipo a
+Stellar é o custodiante neutro da condição, e em produção não há custodiante
+neutro: a condição roda diretamente na blockchain DCMS do BRICS Pay.
 
-### Como o Setuescrow funciona
+As alternativas falham em pelo menos um desses três eixos. Com **criptografia
+assimétrica (PKE/KEM)**, o receptor vira custodiante dos dados da origem mesmo
+com o payload cifrado; um HSM reduz o risco de comprometimento da chave, mas não
+muda a custódia nem elimina o risco residual. A **esteganografia linguística**
+acrescenta auditabilidade pela língua do trilho, mas herda a custódia e o risco
+de segredo do receptor e soma overhead de texto de cobertura, embedding e códigos
+de correção de erros, o que torna o armazenamento em alto volume inviável. As
+**provas de conhecimento zero (ZKPs)** dão privacidade demais e auditabilidade de
+menos para KYC: o compliance precisa verificar a liquidação, não apenas a prova.
+O BuddhaEscrow mantém o dado na origem e expõe só o necessário para provar e
+liberar.
 
-Setuescrow é um protótipo de **escrow Open Rail** para liquidação transfronteiriça
+### Como o BuddhaEscrow funciona
+
+BuddhaEscrow é um protótipo de **escrow Open Rail** para liquidação transfronteiriça
 entre Pix e UPI. Ele não move dinheiro e não guarda o payload: dá aos dois bancos
 centrais uma **condição neutra compartilhada** na Stellar.
 
@@ -243,7 +323,8 @@ centrais uma **condição neutra compartilhada** na Stellar.
    de origem e confere `sha256(payload) == hash on-chain`.
 
 O payload escrowado fica hospedado no banco que o emitiu; a Stellar guarda só a
-condição e o grant. É o **Modelo 1: origem-only**. O *pull* entrega uma cópia;
+condição e o grant. É o **Modelo 1: origem-only**. A Stellar é o custodiante
+neutro da condição neste protótipo, nunca do payload. O *pull* entrega uma cópia;
 retenção e vazamento após a entrega são responsabilidade do banco requerente — o
 protótipo não promete "sem cópia".
 
@@ -310,20 +391,59 @@ APIs dos bancos são mocks (`X-Mock: true`). ISO 20022/SWIFT está fora de escop
 
 ### Caminho para produção
 
+- **Custodiante neutro**: em produção, a condição roda diretamente na blockchain
+  DCMS do BRICS Pay; a camada Stellar é só do protótipo e não resta custodiante
+  neutro.
 - **Nonce do escrow id**: o demo deriva o `escrow_id` de um timestamp; em
   produção, usar um nonce de alta entropia (CSPRNG, 32 bytes) gerado pela
   origem e compartilhado com o destino por canal autenticado. O id é a chave
   primária do escrow e o separador de domínio do ML-DSA; nunca reutilizar.
-- Registry permissionado de endereços de destino (vincular o endereço Stellar
+- Registry permissionado de endereços de destino (vincular a conta de destino
   ao banco legal).
-- mTLS + OAuth2/OIDC na autenticação das APIs dos bancos; o grant é bearer.
-- Gestão de chaves em HSM para as chaves de condição e os signers Stellar.
+- **APIs reais dos bancos**: substituir as APIs mock da RBI/BCB pelas APIs de
+  produção dos bancos; mTLS + OAuth2/OIDC na autenticação; o grant continua
+  sendo uma capability bearer.
+- Gestão de chaves em HSM para as chaves de condição e os signers da chain.
 - Finalidade de liquidação explícita e reconciliação com o trilho de destino.
-- Política de custódia/retenção do payload em produção.
+- Política de custódia/retenção do payload em produção (origem soberana; sem
+  custodiante neutro de payload).
+- **Mahayuga Audit System**: índice auditável compartilhado inspirado na
+  cosmologia hindu, para que os dois bancos localizem e reconciliem transações.
+  O sistema começa na Kali Yuga atual do Mahayuga 0; o próximo Mahayuga abre em
+  Satya Yuga, e o Mahayuga só avança depois da soma de todos os ciclos. Os
+  limites por Yuga estão definidos em anos divinos na proporção tradicional
+  4:3:2:1. Uma referência de transação é `Transação 1 — Kali Yuga: 1, Mahayuga: 0`.
+- **Crypto-agility — assinaturas clássicas + linguísticas**: cada trilho tem uma
+  língua de assinatura — `anuṣṭubh` para UPI, galego-português medieval para
+  Pix. Assinaturas pós-quânticas são pesadas; as linguísticas acrescentam beleza
+  cultural e resiliência caso a clássica caia. O trilho auditor emite a condição
+  na língua do trilho que audita — UPI auditando Pix usa galego-português
+  medieval; Pix auditando UPI usa `anuṣṭubh` — com uma **chave nova, não
+  compartilhada, por trilho auditor**, que movimenta o offset do mapeamento. A
+  condição é a referência da transação, a assinatura clássica, a assinatura
+  linguística e o compromisso da chave; a assinatura linguística é um mapeamento
+  linguístico mais um marcador tamper-evident verificado contra o compromisso
+  on-chain `H(L || contexto)`, com a chave de offset privada. A verificação
+  acontece on-chain antes de fornecer o dado (`get_grant`/`get_escrow` no
+  `bank-api`), não localmente; adicionar ML-DSA depois é só mais um
+  campo/algoritmo de assinatura no mesmo envelope.
+
+  ```text
+  Transação 1 — Kali Yuga: 1, Mahayuga: 0
+  assinatura clássica: <assinatura clássica>
+  assinatura linguística (anuṣṭubh): <mapeamento linguístico em anuṣṭubh>
+  compromisso da chave: <H(chave de offset || contexto)>
+  ```
 
 ---
 
 ## Español
+
+**Un escrow Open Rail para liquidación transfronteriza entre Pix y UPI — una condición neutral para coordinar el dato que libera el pago, con el payload mantenido soberano en el banco central de origen.**
+
+Corre en Stellar testnet: contrato on-chain, APIs mock de los bancos RBI/BCB y datos ficticios con nombres institucionales reales.
+
+Prototipo preparado para su presentación al LIFT Lab 2027 (FENASBAC/BCB).
 
 ### Qué es Open Rail
 
@@ -346,20 +466,40 @@ coordinar el dato que prueba el tramo de la contraparte y autoriza su liberació
 Cross-border es el terreno típico; el principio vale para cualesquiera dos rieles
 que necesiten interoperar.
 
-### Por qué hacer escrow del dato, no del dinero
+### Por qué el escrow del dato
 
-Dos bancos centrales no comparten un ledger confiable, y ninguno debería entregar
-su payload a un custodio neutral solo para coordinar una liberación. Setuescrow
-no hace escrow de dinero; hace escrow de la **condición de liberación del dato**.
-El origen se compromete con el hash de su payload, ambas partes atestan, y el
-destino recibe un grant con plazo para tomar el payload del origen. El dinero
-sigue en Pix/UPI; el payload original permanece en el banco de origen y el
-destino toma una copia. Stellar guarda el hash, la condición 2-de-2 y el grant.
-Es el **Modelo 1: solo origen**.
+La idea no es bloquear dinero ni entregar una copia del payload a un custodio
+neutral. Es mantener en el origen la **condición de liberación** del dato, para
+que la liquidación se pruebe sin que ninguna institución entregue la custodia de
+sus propios registros. Ese es el equilibrio que busca BuddhaEscrow: **soberanía**
+(el payload nunca sale del banco de origen), **privacidad** (solo el hash, la
+condición y el grant van on-chain; el dato en sí queda off-chain) y
+**auditabilidad** (la condición, ambas atestaciones y el grant son públicos y
+verificables). Dos bancos centrales no comparten un ledger confiable, así que la
+pieza neutral que comparten es la condición — no una bóveda de payload. El origen
+se compromete con el hash de su payload, ambas partes atestan, y el destino
+recibe un grant con plazo para tomar una copia del origen. El dinero sigue en
+Pix/UPI; el payload original permanece en el banco de origen y el destino toma
+una copia. Stellar guarda el hash, la condición 2-de-2 y el grant. Es el
+**Modelo 1: solo origen**; en este prototipo Stellar es el custodio neutral de la
+condición, y en producción no hay custodio neutral: la condición corre
+directamente en la blockchain DCMS de BRICS Pay.
 
-### Cómo funciona Setuescrow
+Las alternativas fallan en al menos uno de esos tres ejes. Con **criptografía
+asimétrica (PKE/KEM)**, el receptor pasa a custodiar los datos del origen incluso
+con el payload cifrado; un HSM reduce el riesgo de compromiso de la clave, pero
+no cambia la custodia ni elimina el riesgo residual. La **esteganografía
+lingüística** añade auditabilidad por el lenguaje del riel, pero hereda la
+custodia y el riesgo de secreto del receptor y suma overhead de texto de
+cobertura, embedding y códigos de corrección de errores, lo que hace inviable el
+almacenamiento de alto volumen. Las **pruebas de conocimiento cero (ZKPs)** dan
+demasiada privacidad y poca auditabilidad para KYC: compliance necesita verificar
+la liquidación, no solo la prueba. BuddhaEscrow mantiene el dato en el origen y
+expone solo lo necesario para probarlo y liberarlo.
 
-Setuescrow es un prototipo de **escrow Open Rail** para liquidación
+### Cómo funciona BuddhaEscrow
+
+BuddhaEscrow es un prototipo de **escrow Open Rail** para liquidación
 transfronteriza entre Pix y UPI. No mueve dinero ni guarda el payload: da a los
 dos bancos centrales una **condición neutral compartida** en Stellar.
 
@@ -375,8 +515,9 @@ dos bancos centrales una **condición neutral compartida** en Stellar.
    banco de origen y verifica `sha256(payload) == hash on-chain`.
 
 El payload escrowado permanece en el banco que lo emitió; Stellar guarda solo la
-condición y el grant. Es el **Modelo 1: solo origen**. El *pull* entrega una
-copia; la retención y la filtración posteriores son responsabilidad del banco
+condición y el grant. Es el **Modelo 1: solo origen**. Stellar es el custodio
+neutral de la condición en este prototipo, nunca del payload. El *pull* entrega
+una copia; la retención y la filtración posteriores son responsabilidad del banco
 solicitante: el prototipo no promete "sin copia".
 
 ### Escenarios
@@ -443,14 +584,48 @@ ISO 20022/SWIFT queda fuera del alcance.
 
 ### Camino a producción
 
+- **Custodio neutral**: en producción, la condición corre directamente en la
+  blockchain DCMS de BRICS Pay; la capa Stellar es solo del prototipo y no queda
+  custodio neutral.
 - **Nonce del escrow id**: el demo deriva el `escrow_id` de un timestamp; en
   producción, usar un nonce de alta entropía (CSPRNG, 32 bytes) generado por el
   origen y compartido con el destino por un canal autenticado. El id es la clave
   primaria del escrow y el separador de dominio de ML-DSA; nunca reutilizarlo.
-- Registry permissionado de direcciones de destino (vincular la dirección
-  Stellar al banco legal).
-- mTLS + OAuth2/OIDC en la autenticación de las APIs de los bancos; el grant es
-  bearer.
-- Gestión de claves en HSM para las claves de condición y los firmantes Stellar.
+- Registry permissionado de direcciones de destino (vincular la cuenta de destino
+  al banco legal).
+- **APIs reales de los bancos**: reemplazar las APIs mock de RBI/BCB por las
+  APIs de producción de los bancos; mTLS + OAuth2/OIDC en la autenticación; el
+  grant sigue siendo una capability bearer.
+- Gestión de claves en HSM para las claves de condición y los firmantes de la
+  chain.
 - Finalidad de liquidación explícita y reconciliación con el riel de destino.
-- Política de custodia/retención del payload en producción.
+- Política de custodia/retención del payload en producción (origen soberano; sin
+  custodio neutral de payload).
+- **Mahayuga Audit System**: índice auditable compartido inspirado en la
+  cosmología hindú, para que ambos bancos localicen y reconcilien transacciones.
+  El sistema comienza en la Kali Yuga actual del Mahayuga 0; el próximo Mahayuga
+  abre en Satya Yuga, y el Mahayuga solo avanza después de la suma de todos los
+  ciclos. Los límites por Yuga están definidos en años divinos en la proporción
+  tradicional 4:3:2:1. Una referencia de transacción es
+  `Transacción 1 — Kali Yuga: 1, Mahayuga: 0`.
+- **Crypto-agility — firmas clásicas + lingüísticas**: cada riel tiene un idioma
+  de firma — `anuṣṭubh` para UPI, gallego-portugués medieval para Pix. Las
+  firmas poscuánticas son pesadas; las lingüísticas añaden belleza cultural y
+  resiliencia si la clásica cae. El riel auditor emite la condición en la lengua
+  del riel que audita — UPI auditando Pix usa gallego-portugués medieval; Pix
+  auditando UPI usa `anuṣṭubh` — con una **clave nueva, no compartida, por riel
+  auditor**, que mueve el offset del mapeo. La condición es la referencia de la
+  transacción, la firma clásica, la firma lingüística y el compromiso de la
+  clave; la firma lingüística es un mapeo lingüístico más un marcador
+  tamper-evident verificado contra el compromiso on-chain
+  `H(L || contexto)`, con la clave de offset privada. La verificación ocurre
+  on-chain antes de entregar el dato (`get_grant`/`get_escrow` en el
+  `bank-api`), no localmente; agregar ML-DSA después es solo otro
+  campo/algoritmo de firma en el mismo envelope.
+
+  ```text
+  Transacción 1 — Kali Yuga: 1, Mahayuga: 0
+  firma clásica: <firma clásica>
+  firma lingüística (anuṣṭubh): <mapeo lingüístico en anuṣṭubh>
+  compromiso de la clave: <H(clave de offset || contexto)>
+  ```
