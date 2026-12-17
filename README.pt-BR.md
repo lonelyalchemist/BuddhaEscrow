@@ -2,11 +2,11 @@
 
 # BuddhaEscrow
 
-**Um escrow Open Rail para liquidação transfronteiriça entre Pix e UPI — uma condição neutra para coordenar o dado que libera o pagamento, com o payload mantido soberano no banco central de origem.**
+**Um escrow Open Rail para interoperabilidade entre Pix e UPI — Soberania, segurança e auditabilidade.**
 
 Roda na testnet Stellar: contrato on-chain, APIs mock dos bancos RBI/BCB e dados fictícios com nomes institucionais reais.
 
-Protótipo desenvolvido para submissão ao LIFT Lab 2027 (FENASBAC/BCB).
+Protótipo desenvolvido para submissão ao LIFT Lab 2027.
 
 ### O que é Open Rail
 
