@@ -43,14 +43,13 @@ neutro: a condição roda diretamente na blockchain DCMS do BRICS Pay.
 As alternativas falham em pelo menos um desses três eixos. Com **criptografia
 assimétrica (PKE/KEM)**, o receptor vira custodiante dos dados da origem mesmo
 com o payload cifrado; um HSM reduz o risco de comprometimento da chave, mas não
-muda a custódia nem elimina o risco residual. A **esteganografia linguística**
-acrescenta auditabilidade pela língua do trilho, mas herda a custódia e o risco
+muda a custódia nem elimina o risco de comprometimento dos dados através do vazamentos das chaves. A **esteganografia linguística**
+acrescenta auditabilidade por poder ser uma camada de codificação na língua do trilho, mas herda a custódia e o risco
 de segredo do receptor e soma overhead de texto de cobertura, embedding e códigos
 de correção de erros, o que torna o armazenamento em alto volume inviável. As
 **provas de conhecimento zero (ZKPs)** dão privacidade demais e auditabilidade de
-menos para KYC: o compliance precisa verificar a liquidação, não apenas a prova.
-O BuddhaEscrow mantém o dado na origem e expõe só o necessário para provar e
-liberar.
+menos para KYC: o compliance precisa verificar os dados da transação, não apenas a prova.
+O BuddhaEscrow mantém o dado na origem e expõe só o necessário para provar e por tempo limitado.
 
 ### Como o BuddhaEscrow funciona
 
