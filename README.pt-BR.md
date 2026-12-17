@@ -28,10 +28,9 @@ Trata-se de uma adaptação do conceito de Open Finance. O Open Finance comparti
 
 ### Por que o escrow do dado
 
-O ponto não é trancar dinheiro nem entregar uma cópia do payload a um custodiante
-neutro. É manter na origem a **condição de liberação** do dado, para que a
-liquidação se prove sem que nenhuma instituição abra mão da custódia dos próprios
-registros. Esse é o equilíbrio que o BuddhaEscrow busca: **soberania** (o payload
+O ponto não é trancar dinheiro, mas sim manter na origem a **condição de liberação** do dado, para que a
+transação se prove sem que nenhuma instituição abra mão da custódia dos próprios
+dados. Esse é o equilíbrio que o BuddhaEscrow busca: **soberania** (o payload
 nunca sai do banco de origem), **privacidade** (só o hash, a condição e o grant
 vão on-chain; o dado em si fica off-chain) e **auditabilidade** (a condição, os
 dois atestes e o grant são públicos e verificáveis). A origem se compromete com o hash do seu
