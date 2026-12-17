@@ -2,7 +2,7 @@
 
 # BuddhaEscrow
 
-**Um escrow Open Rail para interoperabilidade entre Pix e UPI — Soberania, segurança e auditabilidade.**
+**Um escrow Open Rail para interoperabilidade entre Pix e UPI — Arquitetura soberana de cibersegurança financeira.**
 
 Roda na testnet Stellar: contrato on-chain, APIs mock dos bancos RBI/BCB e dados fictícios com nomes institucionais reais.
 
@@ -11,23 +11,13 @@ Protótipo desenvolvido para submissão ao LIFT Lab 2027.
 ### O que é Open Rail
 
 Open Rail é a **gestão da interoperabilidade de dados entre diferentes trilhos
-de pagamento**. Não é um trilho novo nem um regulador: Pix e UPI continuam
+de pagamento**. Não é um trilho novo: Pix e UPI continuam
 trilhos domésticos soberanos, cada um com suas regras, formato de mensagem,
 jurisdição e modelo de liquidação. Ele não move dinheiro; coordena o dado ao
 redor do dinheiro. Open Rail é a camada que permite que dois operadores de trilho
-concordem sobre como o dado de uma liquidação transfronteiriça é comprometido,
-trocado e liberado — sem que um precise confiar no banco de dados do outro.
+concordem sobre como o dado de uma transação transfronteiriça é auditado sem comprometer a soberania nem a segurança das partes envolvidas.
 
-O ponto de partida é o Open Finance: o compartilhamento de dados sob
-consentimento mostrou que instituições conseguem expor dados com escopo e
-finalidade explícitos. O Open Rail é a gestão desse mesmo critério no nível do
-trilho: não compartilhar tudo, mas coordenar o mínimo de dado que prova uma
-liquidação e autoriza a sua liberação. Na prática, só o payload escopado e a sua
-prova cruzam a fronteira; nenhum banco expõe o seu banco de dados. O que falta no
-cross-border não é mover dinheiro — cada trilho já move a sua ponta —, mas
-coordenar o dado que prova a ponta da contraparte e autoriza a sua liberação.
-Cross-border é o terreno típico; o princípio vale para quaisquer dois trilhos que
-precisem interoperar.
+Trata-se de uma adaptação do conceito de Open Finance. O Open Finance compartilha dados financeiros de usuários, sob consentimento, entre instituiçõess financeiras. O Open Rail adapta a mesma arquitetura para o nível do trilho. Enquanto o Open Finance se baseia na relação usuário-instituição, o Open Rail se baseia na relação trilho-trilho. Na prática, só os dados necessários para auditoria cruzam a fronteira; nenhum banco expõe o seu banco de dados nem armazena dados de outro trilho.
 
 ### Por que o escrow do dado
 
@@ -37,9 +27,7 @@ liquidação se prove sem que nenhuma instituição abra mão da custódia dos p
 registros. Esse é o equilíbrio que o BuddhaEscrow busca: **soberania** (o payload
 nunca sai do banco de origem), **privacidade** (só o hash, a condição e o grant
 vão on-chain; o dado em si fica off-chain) e **auditabilidade** (a condição, os
-dois atestes e o grant são públicos e verificáveis). Dois bancos centrais não
-compartilham um ledger confiável, então a peça neutra que compartilham é a
-condição — não um cofre de payload. A origem se compromete com o hash do seu
+dois atestes e o grant são públicos e verificáveis). A origem se compromete com o hash do seu
 payload, as duas partes atestam, e o destino recebe um grant com prazo para puxar
 uma cópia da origem. O dinheiro continua no Pix/UPI; o payload original permanece
 no banco de origem e o destino puxa uma cópia. A Stellar guarda o hash, a
