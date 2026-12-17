@@ -2,32 +2,22 @@
 
 # BuddhaEscrow
 
-**Un escrow Open Rail para liquidación transfronteriza entre Pix y UPI — una condición neutral para coordinar el dato que libera el pago, con el payload mantenido soberano en el banco central de origen.**
+**Un escrow Open Rail para la interoperabilidad entre Pix y UPI: arquitectura soberana de ciberseguridad financiera.**
 
 Corre en Stellar testnet: contrato on-chain, APIs mock de los bancos RBI/BCB y datos ficticios con nombres institucionales reales.
 
-Prototipo desarollado para su presentación al LIFT Lab 2027 (FENASBAC/BCB).
+Prototipo desarollado para su presentación al LIFT Lab 2027.
 
 ### Qué es Open Rail
 
-Open Rail es la **gestión de la interoperabilidad de datos entre diferentes
-rieles de pago**. No es un riel nuevo ni un regulador: Pix y UPI siguen siendo
-rieles domésticos soberanos, cada uno con sus reglas, formato de mensaje,
-jurisdicción y modelo de liquidación. No mueve dinero; coordina el dato alrededor
-del dinero. Open Rail es la capa que permite que dos operadores de riel acuerden
-cómo se compromete, intercambia y libera el dato de una liquidación
-transfronteriza — sin que uno tenga que confiar en la base de datos del otro.
+Open Rail es la **gestión de la interoperabilidad de datos entre diferentes rieles
+de pago**. No es un riel nuevo: Pix y UPI siguen siendo
+rieles nacionales soberanos, cada uno con sus propias reglas, formato de mensaje,
+jurisdicción y modelo de liquidación. No mueve dinero; coordina los datos en torno al
+dinero. Open Rail es la capa que permite que dos operadores de rieles
+acuerden cómo se auditan los datos de una transacción transfronteriza sin comprometer la soberanía ni la seguridad de las partes involucradas.
 
-El punto de partida es Open Finance: el intercambio de datos bajo consentimiento
-demostró que las instituciones pueden exponer datos con alcance y finalidad
-explícitos. Open Rail es la gestión de esa misma disciplina a nivel del riel: no
-compartir todo, sino coordinar el mínimo dato que prueba una liquidación y
-autoriza su liberación. En la práctica, solo el payload acotado y su prueba
-cruzan la frontera; ningún banco expone su base de datos. Lo que falta en
-cross-border no es mover dinero — cada riel ya mueve su propio tramo —, sino
-coordinar el dato que prueba el tramo de la contraparte y autoriza su liberación.
-Cross-border es el terreno típico; el principio vale para cualesquiera dos rieles
-que necesiten interoperar.
+Se trata de una adaptación del concepto de Open Finance. Open Finance comparte datos financieros de los usuarios, con su consentimiento, entre instituciones financieras. Open Rail adapta la misma arquitectura al nivel del riel. Mientras que Open Finance se basa en la relación usuario-institución, Open Rail se basa en la relación riel-riel. En la práctica, solo los datos necesarios para la auditoría cruzan la frontera; ningún banco expone su base de datos ni almacena datos de otro riel.
 
 ### Por qué el escrow del dato
 
