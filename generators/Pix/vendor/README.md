@@ -1,3 +1,5 @@
+**Languages:** [English](README.md) | [Português](README.pt-BR.md) | [Español](README.es.md)
+
 # Vendored Pix crates
 
 `pix-core` and `pix-brcode` are vendored, unmodified source copies from the
