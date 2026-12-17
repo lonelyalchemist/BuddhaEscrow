@@ -36,7 +36,7 @@ puxa uma cópia. A Stellar guarda o hash, a condição 2-de-2 e o grant. É o
 
 ### Como o Setuescrow funciona
 
-Setuescrow é um protótipo de **escrow Open Rail** para liquidação transfronteiriça
+Buddhaescrow é um protótipo de **escrow Open Rail** para liquidação transfronteiriça
 entre Pix e UPI. Ele não move dinheiro e não guarda o payload: dá aos dois bancos
 centrais uma **condição neutra compartilhada** na Stellar.
 
