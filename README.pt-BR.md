@@ -20,9 +20,8 @@ Protótipo desenvolvido para submissão ao LIFT Lab 2027.
 Open Rail é a **gestão da interoperabilidade de dados entre diferentes trilhos
 de pagamento**. Não é um sistema novo: Pix e UPI continuam
 sistemas de pagamentos domésticos soberanos, cada um com suas regras, formato de mensagem,
-jurisdição e modelo de liquidação. Ele não move dinheiro; coordena o dado ao
-redor do dinheiro. Open Rail é a camada que permite que dois operadores de trilho
-concordem sobre como o dado de uma transação transfronteiriça é auditado sem comprometer a soberania nem a segurança das partes envolvidas.
+jurisdição e modelo de liquidação. Ele é a camada que permite que dois trilhos
+concordem sobre como o dado de uma transação transfronteiriça é compartilhado sem comprometer a soberania nem a segurança das partes envolvidas.
 
 Trata-se de uma adaptação do conceito de Open Finance. O Open Finance compartilha dados financeiros de usuários, sob consentimento, entre instituiçõess financeiras. O Open Rail adapta a mesma arquitetura para o nível do trilho. Enquanto o Open Finance se baseia na relação usuário-instituição, o Open Rail se baseia na relação trilho-trilho. Na prática, só os dados necessários para auditoria cruzam a fronteira; nenhum banco expõe o seu banco de dados nem armazena dados de outro trilho.
 
