@@ -8,6 +8,15 @@ Corre en Stellar testnet: contrato on-chain, APIs mock de los bancos RBI/BCB y d
 
 Prototipo desarollado para su presentación al LIFT Lab 2027.
 
+- Contrato (testnet): [`CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH`](https://stellar.expert/explorer/testnet/contract/CDT4IQBSRDL3NYCOTL7HONT5JEVOG72UNFT25GW6KHNKHVMIV6BHSKQH)
+- Ejemplo de auditoría: [`examples/audit-soy.json`](examples/audit-soy.json)
+- Arquitectura: [`docs/architecture.md`](docs/architecture.md)
+- Guía de auditoría: [`docs/audit.md`](docs/audit.md)
+
+***Empiece aquí:** [Qué es Open Rail](#Qué es Open Rail) → [Why escrow the data](#Por qué el escrow del dato) → [How BuddhaEscrow works](#Cómo funciona BuddhaEscrow) → [Repository map](#Mapa del repositorio). 
+
+---
+
 ### Qué es Open Rail
 
 Open Rail es la **gestión de la interoperabilidad de datos entre diferentes rieles
