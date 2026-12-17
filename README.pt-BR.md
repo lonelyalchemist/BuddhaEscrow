@@ -43,7 +43,7 @@ neutro: a condição roda diretamente na blockchain DCMS do BRICS Pay.
 As alternativas falham em pelo menos um desses três eixos. Com **criptografia
 assimétrica (PKE/KEM)**, o receptor vira custodiante dos dados da origem mesmo
 com o payload cifrado; um HSM reduz o risco de comprometimento da chave, mas não
-muda a custódia nem elimina o risco de comprometimento dos dados através do vazamentos das chaves. A **esteganografia linguística**
+muda a custódia nem elimina o risco de comprometimento dos dados através do vazamento das chaves. A **esteganografia linguística**
 acrescenta auditabilidade por poder ser uma camada de codificação na língua do trilho, mas herda a custódia e o risco
 de segredo do receptor e soma overhead de texto de cobertura, embedding e códigos
 de correção de erros, o que torna o armazenamento em alto volume inviável. As
