@@ -27,7 +27,7 @@ Trata-se de uma adaptação do conceito de Open Finance. O Open Finance comparti
 
 ### Por que o escrow do dado
 
-No contexto de Open rail, o escrow não tem como finalidade trancar dinheiro, mas sim ser o mecanismo que mantém na origem a **condição de liberação** do dado, para que a
+No contexto de Open Rail, o escrow não tem como finalidade trancar dinheiro, mas sim ser o mecanismo que mantém na origem a **condição de liberação** do dado, para que a
 transação se prove sem que nenhuma instituição abra mão da custódia dos próprios
 dados. Esse é o equilíbrio que o BuddhaEscrow busca: **soberania** (o payload
 nunca sai do banco de origem), **privacidade** (só o hash, a condição e o grant
