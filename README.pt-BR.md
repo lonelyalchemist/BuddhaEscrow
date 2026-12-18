@@ -68,7 +68,7 @@ centrais uma **condição neutra compartilhada** na Stellar.
    de origem e confere `sha256(payload) == hash on-chain`.
 
 O payload escrowado fica hospedado no banco que o emitiu; a Stellar guarda só a
-condição e o grant. É o **Modelo 1: origem-only**. A Stellar é o custodiante
+condição e o grant. A Stellar é o custodiante
 neutro da condição neste protótipo, nunca do payload. O *pull* entrega uma cópia;
 retenção e vazamento após a entrega são responsabilidade do banco requerente — o
 protótipo não promete "sem cópia".
