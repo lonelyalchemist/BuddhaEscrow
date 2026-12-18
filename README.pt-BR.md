@@ -36,7 +36,7 @@ dois atestes e o grant são públicos e verificáveis). A origem se compromete c
 payload, as duas partes atestam, e o destino recebe um grant com prazo para puxar
 uma cópia da origem. O dinheiro continua no Pix/UPI; o payload original permanece
 no banco de origem e o destino puxa uma cópia. A Stellar guarda o hash, a
-condição 2-de-2 e o grant. É o **Modelo 1: origem-only**; neste protótipo a
+condição 2-de-2 e o grant. Neste protótipo, a
 Stellar é o custodiante neutro da condição, e em produção não há custodiante
 neutro: a condição roda diretamente na blockchain DCMS do BRICS Pay.
 
@@ -53,8 +53,7 @@ O BuddhaEscrow mantém o dado na origem e expõe só o necessário para provar e
 
 ### Como o BuddhaEscrow funciona
 
-BuddhaEscrow é um protótipo de **escrow Open Rail** para liquidação transfronteiriça
-entre Pix e UPI. Ele não move dinheiro e não guarda o payload: dá aos dois bancos
+BuddhaEscrow é um protótipo de **escrow Open Rail** entre Pix e UPI. Ele não move dinheiro e não guarda o payload: dá aos dois bancos
 centrais uma **condição neutra compartilhada** na Stellar.
 
 1. o **banco de destino** registra suas chaves Ed25519 e ML-DSA-65 on-chain com
