@@ -137,9 +137,9 @@ APIs dos bancos são mocks (`X-Mock: true`).
 
 ### Caminho para produção
 
-- **Custodiante neutro**: em produção, a condição roda diretamente na blockchain
-  DCMS do BRICS Pay; a camada Stellar é só do protótipo e não resta custodiante
-  neutro.
+- **Custodiante**: em produção, a condição roda diretamente na blockchain
+  DCMS do BRICS Pay; a camada Stellar é só do protótipo. Haver um custodiante, mesmo que neutro, comprometeria a soberania dessa arquitetura. 
+
 - **Nonce do escrow id**: o demo deriva o `escrow_id` de um timestamp; em
   produção, usar um nonce de alta entropia (CSPRNG, 32 bytes) gerado pela
   origem e compartilhado com o destino por canal autenticado. O id é a chave
